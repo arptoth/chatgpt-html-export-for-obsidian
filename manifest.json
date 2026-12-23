@@ -1,0 +1,26 @@
+{
+  "manifest_version": 3,
+  "name": "ChatGPT → HTML (kijelölés)",
+  "version": "0.4.0",
+  "description": "A kijelölt ChatGPT-beszélgetésrészt képekkel és SVG-ábrákkal együtt HTML-fájlba menti.",
+  "permissions": ["contextMenus", "downloads", "scripting", "activeTab"],
+  "host_permissions": ["https://chatgpt.com/*", "https://chat.openai.com/*", "<all_urls>"],
+  "action": {
+    "default_title": "Kijelölés mentése HTML-ként (SVG-vel és képekkel)"
+  },
+  "commands": {
+    "export-selection-html": {
+      "suggested_key": {
+        "default": "Alt+Shift+E",
+        "mac": "Alt+Shift+E"
+      },
+      "description": "Kijelölt ChatGPT-rész mentése HTML-ként"
+    }
+  },
+  "background": { "service_worker": "background.js" },
+  "content_scripts": [{
+    "matches": ["https://chatgpt.com/*", "https://chat.openai.com/*"],
+    "js": ["content.js"],
+    "run_at": "document_idle"
+  }]
+}
